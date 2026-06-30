@@ -1,0 +1,17 @@
+---
+import { SPORT_ORDER, SPORTS } from "../lib/sports.js";
+---
+
+<nav class="tabs" aria-label="Pilih cabang olahraga">
+  {
+    SPORT_ORDER.map((sportId, index) => (
+      <button
+        type="button"
+        class:list={["tabButton", index === 0 && "active"]}
+        data-sport-tab={sportId}
+      >
+        {SPORTS[sportId as keyof typeof SPORTS].name}
+      </button>
+    ))
+  }
+</nav>

@@ -1,46 +1,125 @@
-# Astro Starter Kit: Basics
+# Sport League Counter - Astro
 
-```sh
-npm create astro@latest -- --template basics
+Aplikasi klasemen otomatis untuk acara olahraga kampus.
+Dibuat dengan Astro dan JavaScript modular agar mudah direvisi.
+
+## Fitur
+
+- Cabang Futsal dan Badminton
+- Input 4 tim
+- Generate jadwal round robin otomatis
+- Format 1x pertemuan atau 2x pertemuan
+- Input skor
+- Klasemen otomatis
+- Export CSV
+- Print / Save PDF
+- Data tersimpan di browser menggunakan `localStorage`
+
+## Struktur Folder
+
+```txt
+sport-league-astro/
+├─ src/
+│  ├─ components/
+│  │  ├─ Hero.astro
+│  │  ├─ LeagueApp.astro
+│  │  └─ SportTabs.astro
+│  ├─ layouts/
+│  │  └─ BaseLayout.astro
+│  ├─ lib/
+│  │  ├─ league.js
+│  │  └─ sports.js
+│  ├─ pages/
+│  │  └─ index.astro
+│  ├─ scripts/
+│  │  └─ app.js
+│  └─ styles/
+│     └─ global.css
+├─ astro.config.mjs
+├─ package.json
+└─ README.md
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Bagian yang Sering Direvisi
 
-## 🚀 Project Structure
+### 1. Aturan poin dan perhitungan klasemen
 
-Inside of your Astro project, you'll see the following folders and files:
+Edit file:
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```txt
+src/lib/league.js
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Di file ini ada logic:
+- generate pertandingan
+- validasi skor
+- hitung M/D/K
+- hitung GM/GK/GD
+- sorting klasemen
+- export CSV
 
-## 🧞 Commands
+### 2. Nama cabang, kolom tabel, dan default tim
 
-All commands are run from the root of the project, from a terminal:
+Edit file:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```txt
+src/lib/sports.js
+```
 
-## 👀 Want to learn more?
+### 3. Tampilan UI
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Edit file:
+
+```txt
+src/styles/global.css
+```
+
+### 4. Struktur halaman
+
+Edit file:
+
+```txt
+src/components/LeagueApp.astro
+src/components/Hero.astro
+src/components/SportTabs.astro
+src/pages/index.astro
+```
+
+## Cara Menjalankan Lokal
+
+```bash
+npm install
+npm run dev
+```
+
+Lalu buka:
+
+```txt
+http://localhost:4321
+```
+
+## Build Production
+
+```bash
+npm run build
+```
+
+Hasil build ada di folder:
+
+```txt
+dist/
+```
+
+## Deploy ke Vercel
+
+Cara paling gampang:
+
+1. Push project ini ke GitHub.
+2. Buka Vercel.
+3. Import repository.
+4. Framework akan terdeteksi sebagai Astro.
+5. Build command: `npm run build`
+6. Output directory: `dist`
+7. Deploy.
+
+Karena app ini static, tidak butuh database dan tidak butuh server backend.

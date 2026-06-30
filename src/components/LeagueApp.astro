@@ -1,0 +1,89 @@
+<section class="appGrid" data-league-app>
+  <aside class="panel setupPanel">
+    <div class="panelHeader">
+      <div>
+        <p class="eyebrow">Setup Liga</p>
+        <h2 data-active-sport-title>Futsal</h2>
+      </div>
+      <span class="badge" data-sport-badge>Liga Futsal</span>
+    </div>
+
+    <div class="teamGrid" data-team-inputs></div>
+
+    <div class="formatAndShuffle">
+      <label class="field">
+        <span>Format Liga</span>
+        <select data-mode-select>
+          <option value="single">1x Pertemuan - 6 match</option>
+          <option value="double">2x Pertemuan - 12 match</option>
+        </select>
+      </label>
+
+      <label class="toggleField">
+        <input type="checkbox" data-shuffle-checkbox />
+        <span class="toggleSwitch"></span>
+        <span class="toggleLabel">Acak Urutan Match</span>
+      </label>
+    </div>
+
+    <div class="buttonGroup">
+      <button type="button" class="primaryButton" data-generate-matches>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H9a4 4 0 0 0-4 4v3M8 21l-4-4 4-4M4 17h11a4 4 0 0 0 4-4v-3"/></svg>
+        Generate Jadwal
+      </button>
+      <button type="button" class="secondaryButton" data-export-csv>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Export CSV
+      </button>
+      <button type="button" class="secondaryButton" data-print-page>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / PDF
+      </button>
+      <button type="button" class="dangerButton" data-reset-sport>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg>
+        Reset Cabang
+      </button>
+    </div>
+
+    <p class="note" data-sport-note></p>
+  </aside>
+
+  <section class="panel matchesPanel">
+    <div class="panelHeader">
+      <div>
+        <p class="eyebrow">Input Skor</p>
+        <h2>Jadwal Match</h2>
+      </div>
+      <span class="badge" data-match-count>0 Match</span>
+    </div>
+
+    <div class="matchList" data-match-list></div>
+  </section>
+
+  <section class="panel standingsPanel">
+    <div class="panelHeader">
+      <div>
+        <p class="eyebrow">Klasemen Otomatis</p>
+        <h2 data-standing-title>Klasemen Futsal</h2>
+      </div>
+
+      <button type="button" class="ghostButton" data-reset-all>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></svg>
+        Reset Semua
+      </button>
+    </div>
+
+    <div class="tableWrapper">
+      <table>
+        <thead data-standing-head></thead>
+        <tbody data-standing-body></tbody>
+      </table>
+    </div>
+
+    <div class="legend" data-standing-legend></div>
+  </section>
+</section>
+
+<script>
+  import "../scripts/app.js";
+</script>
